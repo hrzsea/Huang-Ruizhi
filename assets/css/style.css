@@ -147,18 +147,18 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  padding-bottom: 0.14em;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 8px;
   background: var(--accent);
   color: var(--bg);
-  font-family: var(--serif);
-  font-size: 1.42rem;
-  line-height: 1;
-  font-style: italic;
-  font-weight: 500;
   flex-shrink: 0;
+}
+
+.brand-mark svg {
+  width: 1.55rem;
+  height: 1.55rem;
+  display: block;
 }
 
 .brand-en {
