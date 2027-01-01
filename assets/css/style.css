@@ -132,8 +132,8 @@ summary:focus-visible {
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 0.65rem;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
@@ -147,15 +147,17 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 7px;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding-bottom: 0.14em;
+  border-radius: 8px;
   background: var(--accent);
   color: var(--bg);
   font-family: var(--serif);
-  font-size: 0.95rem;
+  font-size: 1.42rem;
+  line-height: 1;
   font-style: italic;
-  transform: translateY(-1px);
+  font-weight: 500;
   flex-shrink: 0;
 }
 
@@ -547,6 +549,11 @@ p:last-child {
 
 /* ---------- Monograph & Feature Callout Cards ---------- */
 
+.monograph-stack {
+  display: grid;
+  gap: 1.15rem;
+}
+
 .monograph-box {
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -554,6 +561,10 @@ p:last-child {
   border-radius: var(--radius-md);
   padding: 1.45rem 1.6rem;
   box-shadow: var(--shadow-sm);
+}
+
+.monograph-box.monograph-new {
+  border-left-color: var(--warm);
 }
 
 .monograph-title {
@@ -797,7 +808,31 @@ a.badge:hover {
 .pub-authors {
   font-size: 0.92rem;
   color: var(--ink-soft);
-  margin-top: 0.12rem;
+  margin-top: 0.14rem;
+}
+
+.pub-authors a {
+  color: var(--ink-soft);
+  text-decoration-color: rgba(31, 78, 95, 0.28);
+}
+
+.pub-authors a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.badge-tag {
+  cursor: pointer;
+}
+
+button.badge {
+  cursor: pointer;
+}
+
+button.badge:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .pub-venue {
