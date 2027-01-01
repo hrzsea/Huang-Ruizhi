@@ -1,4 +1,4 @@
-/* Lightweight progressive enhancement for navigation, paper filters, and photo lightbox */
+/* Lightweight progressive enhancement for navigation, multi-tag paper filters, and photo lightbox */
 (function () {
   "use strict";
 
@@ -13,23 +13,51 @@
     });
   }
 
-  // 2. Research publication topic filter & search
+  // 2. Research publication multi-topic filter & search
   var pubContainer = document.querySelector("[data-pub-list]");
   if (pubContainer) {
     var items = Array.prototype.slice.call(pubContainer.querySelectorAll("[data-pub-item]"));
     var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-filter-topic]"));
+    var tagButtons = Array.prototype.slice.call(pubContainer.querySelectorAll("[data-tag-jump]"));
     var searchInput = document.querySelector("[data-pub-search]");
     var countEl = document.querySelector("[data-pub-count]");
     var activeTopic = "all";
+
+    function itemHasTopic(item, topic) {
+      if (topic === "all") return true;
+      var raw = item.getAttribute("data-topics") || item.getAttribute("data-topic") || "";
+      return raw.trim().split(/\s+/).indexOf(topic) !== -1;
+    }
+
+    // Keep topic counts in sync automatically
+    buttons.forEach(function (btn) {
+      var topic = btn.getAttribute("data-filter-topic") || "all";
+      var count = items.filter(function (item) {
+        return itemHasTopic(item, topic);
+      }).length;
+      var countSpan = btn.querySelector("[data-topic-count]");
+      if (countSpan) {
+        countSpan.textContent = "(" + count + ")";
+      }
+    });
+
+    function setActiveTopic(topic) {
+      activeTopic = topic || "all";
+      buttons.forEach(function (b) {
+        var match = (b.getAttribute("data-filter-topic") || "all") === activeTopic;
+        b.classList.toggle("is-active", match);
+        b.setAttribute("aria-pressed", String(match));
+      });
+      applyFilter();
+    }
 
     function applyFilter() {
       var q = searchInput ? searchInput.value.trim().toLowerCase() : "";
       var visible = 0;
 
       items.forEach(function (item) {
-        var topic = item.getAttribute("data-topic") || "";
         var text = item.textContent.toLowerCase();
-        var matchTopic = activeTopic === "all" || topic === activeTopic;
+        var matchTopic = itemHasTopic(item, activeTopic);
         var matchQuery = !q || text.indexOf(q) !== -1;
         var show = matchTopic && matchQuery;
         item.hidden = !show;
@@ -43,12 +71,21 @@
 
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        activeTopic = btn.getAttribute("data-filter-topic") || "all";
-        buttons.forEach(function (b) {
-          b.classList.toggle("is-active", b === btn);
-          b.setAttribute("aria-pressed", String(b === btn));
-        });
-        applyFilter();
+        setActiveTopic(btn.getAttribute("data-filter-topic") || "all");
+      });
+    });
+
+    // Clicking a topic badge on any paper filters by that topic
+    tagButtons.forEach(function (tag) {
+      tag.addEventListener("click", function () {
+        var t = tag.getAttribute("data-tag-jump");
+        if (t) {
+          setActiveTopic(t);
+          var bar = document.querySelector(".filter-bar");
+          if (bar && typeof bar.scrollIntoView === "function") {
+            bar.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }
       });
     });
 
