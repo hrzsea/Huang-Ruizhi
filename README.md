@@ -8,9 +8,9 @@ Personal academic & life homepage for **Ruizhi Huang (黄瑞芝)**, Tenured Asso
 
 ## Site Structure
 
-- `index.html` — Home: biography, monograph, recent 2026 preprints & publications, trajectory/honors, and overview of Academia · Education · Life.
-- `research.html` — Research themes, monograph (*Unstable Homotopy Decompositions*), interactive topic-filtered & searchable list of 43 papers/preprints, expository notes, and collaborators.
-- `teaching.html` — Teaching approach, undergraduate & graduate courses with expandable syllabi, Spring 2027 responsible AI-assisted learning guidelines for *Basic Topology*, and mentorship.
+- `index.html` — Home: biography, monographs (*Comparison Techniques on Inert Top Cell Attachments*, Springer LNM Vol. 2415; *Unstable Homotopy Decompositions*, World Scientific 2025), recent 2026 preprints & publications, appointments/education, and overview of Academia · Education · Life.
+- `research.html` — Research themes, monographs, multi-tag filterable & searchable list of 42 papers/preprints with coauthor links, expository notes, and collaborators.
+- `teaching.html` — Undergraduate & graduate courses (*Basic Topology*, *Advanced Algebraic Topology*, *Topological K-Theory*, *Homology Theory*) with expandable syllabi and mentorship.
 - `life.html` — Wu Bai motto, curated Beijing hiking & cycling gallery (with lightbox), full 14-album trail log, Fred Cohen tribute, and links to all 14 essays on Google Sites.
 - `activities.html` — Organized seminars & conferences (`AMSS Topology Seminar`, `Unstable Homotopy Forum I–III`, Tianyuan workshops), conference & seminar talks archive, and useful links.
 - `assets/` — Custom stylesheet (`css/style.css`), progressive-enhancement script (`js/main.js`), minimalist SVG favicon (`favicon.svg`), and locally hosted images (`images/`).
